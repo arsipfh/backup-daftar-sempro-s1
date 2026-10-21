@@ -1,0 +1,1856 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Pendaftaran Ujian Seminar Proposal Prodi Sarjana</title>
+    <meta name="author" content="instagram @gustiwahyu96">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet" />
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
+    <link rel="icon" type="image/png" href="https://hukum.upnvj.ac.id/wp-content/uploads/2023/11/LOGO-UPN-DENGAN-KUTIP.png">
+    <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+    <style>
+        body {
+            background: #f7f9fb;
+            font-family: system-ui, sans-serif;
+        }
+
+        .form-section {
+            padding: 2rem;
+            background: #fff;
+            border-radius: 12px;
+            box-shadow: 0 6px 20px rgba(26,43,73,0.06);
+        }
+
+        .logo-upn {
+            max-width: 100px;
+            margin-bottom: 15px;
+        }
+
+        .wizard-steps {
+            display: flex;
+            justify-content: center;
+            margin-bottom: 1.5rem;
+            gap: 0.5rem;
+        }
+        .wizard-step {
+            text-align: center;
+            flex: 1;
+            position: relative;
+        }
+        .wizard-step .circle {
+            width: 35px;
+            height: 35px;
+            border-radius: 50%;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            background: #dee2e6;
+            color: #6c757d;
+            font-weight: bold;
+            z-index: 1;
+            position: relative;
+        }
+        .wizard-step.active .circle,
+        .wizard-step.completed .circle {
+            background: #0d6efd;
+            color: #fff;
+        }
+        .wizard-step .label {
+            margin-top: 0.5rem;
+            font-size: 0.9rem;
+        }
+        .wizard-step::after {
+            content: "";
+            position: absolute;
+            top: 17px;
+            left: 50%;
+            width: 100%;
+            height: 3px;
+            background: #dee2e6;
+            z-index: 0;
+        }
+        .wizard-step:last-child::after {
+            display: none;
+        }
+        .wizard-step.completed::after {
+            background: #0d6efd;
+        }
+
+        .step { display: none; }
+        .step.active { display: block; }
+
+        .form-card-section {
+            background: #f8f9fa;
+            padding: 1.5rem;
+            border-radius: 8px;
+            border-left: 4px solid #0d6efd;
+            margin-bottom: 1.5rem;
+        }
+        .form-card-section.border-success { border-left-color: #198754; }
+        .form-card-section.border-warning { border-left-color: #ffc107; }
+
+        .section-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 1rem;
+        }
+
+        .required-badge {
+            background: #dc3545;
+            color: white;
+            padding: 0.25rem 0.75rem;
+            border-radius: 20px;
+            font-size: 0.85rem;
+        }
+
+        .required::after {
+            content: " *";
+            color: #d00;
+        }
+
+        #nim.checking { background-color: #fff3cd; border-color: #ffc107; }
+        #nim.valid    { background-color: #d1e7dd; border-color: #28a745; }
+        #nim.invalid  { background-color: #f8d7da; border-color: #dc3545; }
+
+        .judul-card-box{
+            background: linear-gradient(135deg, #f8fbff 0%, #eef5ff 100%);
+            border: 1px solid #d6e4ff;
+            border-radius: 16px;
+            padding: 1rem;
+            box-shadow: 0 8px 24px rgba(13, 110, 253, 0.08);
+        }
+
+        .judul-card-option{
+            width: 100%;
+            display: flex;
+            align-items: center;
+            gap: 14px;
+            text-align: left;
+            padding: 1rem 1.1rem;
+            border: 1.5px solid #d8e2f1;
+            background: #ffffff;
+            border-radius: 14px;
+            transition: all 0.25s ease;
+            cursor: pointer;
+            box-shadow: 0 3px 10px rgba(15, 23, 42, 0.04);
+            min-height: 92px;
+        }
+
+        .judul-card-option:hover{
+            border-color: #0d6efd;
+            background: #f4f8ff;
+            transform: translateY(-2px);
+            box-shadow: 0 10px 22px rgba(13, 110, 253, 0.12);
+        }
+
+        .judul-card-option.active-yes{
+            border-color: #198754;
+            background: linear-gradient(135deg, #eaf8ef 0%, #f4fff7 100%);
+            box-shadow: 0 10px 22px rgba(25, 135, 84, 0.14);
+        }
+
+        .judul-card-option.active-no{
+            border-color: #0d6efd;
+            background: linear-gradient(135deg, #e8f1ff 0%, #f5f9ff 100%);
+            box-shadow: 0 10px 22px rgba(13, 110, 253, 0.14);
+        }
+
+        .judul-card-icon{
+            width: 48px;
+            height: 48px;
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.2rem;
+            flex-shrink: 0;
+            color: #fff;
+        }
+
+        .judul-icon-yes{ background: linear-gradient(135deg, #28a745, #1e7e34); }
+        .judul-icon-no{ background: linear-gradient(135deg, #0d6efd, #084298); }
+
+        .judul-card-content{ flex: 1; }
+
+        .judul-card-title{
+            font-weight: 700;
+            font-size: 0.98rem;
+            color: #1f2a37;
+            margin-bottom: 0.25rem;
+        }
+
+        .judul-card-text{
+            font-size: 0.85rem;
+            color: #6b7280;
+            line-height: 1.35;
+        }
+
+        #judulTextareaWrapper {
+            overflow: hidden;
+            max-height: 0;
+            opacity: 0;
+            transition: max-height 0.4s ease, opacity 0.35s ease, margin-top 0.3s ease;
+            margin-top: 0;
+        }
+        #judulTextareaWrapper.show {
+    max-height: 2000px;
+    opacity: 1;
+    margin-top: 0.75rem;
+}
+
+#alasanPerubahanJudul {
+    min-height: 140px;
+    resize: vertical;
+}
+
+        #judul.auto-filled {
+            background-color: #f0fff4;
+            border-color: #28a745;
+            color: #155724;
+        }
+
+        .judul-mode-yes,
+        .judul-mode-no {
+            display: inline-flex;
+            align-items: center;
+            gap: 4px;
+            font-weight: 500;
+        }
+
+        .drop-area {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            padding: 1.5rem;
+            border: 2px dashed #dee2e6;
+            border-radius: 0.5rem;
+            cursor: pointer;
+            transition: all 0.2s ease-in-out;
+            min-height: 110px;
+            text-align: center;
+            background: #fafbfc;
+        }
+        .drop-area:hover, .drop-area.drag-over {
+            border-color: #0d6efd;
+            background-color: #e8f0fe;
+        }
+        .drop-area input[type="file"] { display: none; }
+
+        .file-display {
+            margin-top: 0.5rem;
+            font-size: 0.875rem;
+            font-weight: 500;
+            color: #495057;
+        }
+        .file-display .spinner {
+            display: inline-block;
+            width: 1rem;
+            height: 1rem;
+            border: 2px solid #0d6efd;
+            border-top-color: transparent;
+            border-radius: 50%;
+            animation: spin 1s linear infinite;
+            margin-right: 0.5rem;
+        }
+        @keyframes spin { from { transform: rotate(0deg); } to { transform: rotate(360deg); } }
+
+        .progress-bar-sm {
+            width: 100%;
+            background-color: #e9ecef;
+            border-radius: 0.25rem;
+            margin-top: 0.5rem;
+            overflow: hidden;
+            height: 0.4rem;
+        }
+        .progress-bar-sm .fill {
+            height: 100%;
+            width: 0%;
+            transition: width 0.3s ease, background-color 0.3s ease;
+            border-radius: 0.25rem;
+            background: linear-gradient(to right, #84fab0, #28a745);
+        }
+        .progress-bar-sm .fill.danger { background: linear-gradient(to right, #ff7e5f, #dc3545); }
+        .progress-bar-sm .fill.warning { background: linear-gradient(to right, #fddb92, #ffc107); }
+
+        .loading-overlay {
+            position: fixed;
+            top: 0; left: 0;
+            width: 100%; height: 100%;
+            background: rgba(255,255,255,0.8);
+            z-index: 9999;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            opacity: 0;
+            transition: opacity 0.3s ease;
+            pointer-events: none;
+        }
+        .loading-overlay.visible { opacity: 1; pointer-events: all; }
+
+        .form-section input::placeholder,
+        .form-section textarea::placeholder {
+            color: #6c757d !important;
+            opacity: 1 !important;
+        }
+
+        #nimVerifiedBadge {
+            animation: fadeIn 0.25s ease;
+        }
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(4px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+    </style>
+</head>
+<body>
+    <div id="loadingOverlay" class="loading-overlay">
+        <div class="spinner-border text-primary" role="status">
+            <span class="visually-hidden">Loading...</span>
+        </div>
+    </div>
+
+    <div class="py-4 text-center">
+        <img src="https://hukum.upnvj.ac.id/wp-content/uploads/2023/11/LOGO-UPN-DENGAN-KUTIP.png"
+             class="logo-upn" alt="Logo UPN" style="width: 7%;" />
+        <h3 class="fw-bold mb-2">Pendaftaran Ujian Seminar Proposal Program Sarjana</h3>
+        <p class="text-muted">Program Studi Hukum Program Sarjana<br>Fakultas Hukum Universitas Pembangunan Nasional "Veteran" Jakarta</p>
+    </div>
+
+    <div class="container mb-5">
+        <div class="form-section">
+
+            <div class="wizard-steps mb-4">
+                <div class="wizard-step active" id="wizard1">
+                    <div class="circle"><i class="bi bi-shield-lock"></i></div>
+                    <div class="label">Verifikasi NIM</div>
+                </div>
+                <div class="wizard-step" id="wizard2">
+                    <div class="circle"><i class="bi bi-person"></i></div>
+                    <div class="label">Data Mahasiswa</div>
+                </div>
+                <div class="wizard-step" id="wizard3">
+                    <div class="circle"><i class="bi bi-upload"></i></div>
+                    <div class="label">Upload Berkas</div>
+                </div>
+            </div>
+
+            <div class="mb-4">
+                <div class="progress">
+                    <div id="progressBar" class="progress-bar progress-bar-striped bg-info"
+                         role="progressbar" style="width: 33%">33% — Verifikasi NIM</div>
+                </div>
+            </div>
+
+            <!-- STEP 1: VERIFIKASI NIM -->
+            <div class="step active" id="step1">
+                <div class="form-card-section">
+                    <div class="section-header">
+                        <h6 class="mb-0"><i class="bi bi-shield-lock me-2"></i>Verifikasi NIM</h6>
+                        <span class="required-badge">WAJIB</span>
+                    </div>
+
+                    <div class="alert alert-info mb-3">
+                        Silakan masukkan NIM untuk memverifikasi status pendaftaran terlebih dahulu.
+                    </div>
+
+                    <div class="input-group mb-2">
+                        <span class="input-group-text"><i class="bi bi-credit-card"></i></span>
+                        <input type="text" id="nim" class="form-control" inputmode="numeric"
+       pattern="[0-9]*" autocomplete="off"
+       placeholder="Masukkan NIM, contoh: 1234567890" required />
+                        <button type="button" class="btn btn-primary" id="btnVerifikasiNim">
+                            <i class="bi bi-search me-1"></i> Verifikasi
+                        </button>
+                    </div>
+
+                    <small class="form-text text-muted mt-1 d-block" id="nimHelp">
+                        NIM akan diverifikasi sebelum Anda melanjutkan ke data mahasiswa.
+                    </small>
+
+                    <div id="nimVerifiedBadge" class="mt-3" style="display:none;"></div>
+
+                    <div class="text-end mt-4">
+                        <button type="button" class="btn btn-success" id="btnLanjutStep2" disabled>
+                            Lanjut ke Data Mahasiswa <i class="bi bi-arrow-right-circle ms-1"></i>
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- STEP 2: DATA MAHASISWA -->
+            <div class="step" id="step2">
+
+                <div class="alert alert-info d-flex align-items-start mb-4" role="alert">
+                    <i class="bi bi-info-circle-fill me-2" style="font-size:1.2rem;"></i>
+                    <div>
+                        <strong>Informasi Penting</strong>
+                        <div class="mt-1">
+                            Dimohon untuk mahasiswa/i memperhatikan persyaratan pendaftaran ujian Seminar Proposal.
+                            <button type="button" class="btn btn-primary btn-sm ms-2"
+                                    data-bs-toggle="modal" data-bs-target="#requirementsModal">
+                                Lihat Persyaratan
+                            </button>
+                        </div>
+                        <div class="mt-2">
+                            Data yang diinput dapat dilihat pada:
+                            <a class="btn btn-danger btn-sm ms-1"
+                               href="https://hukum.upnvj.ac.id/data-pendaftaran-ujian-seminar-proposal/"
+                               target="_blank" rel="noopener noreferrer">Lihat Data Pendaftaran</a>
+                        </div>
+                    </div>
+                </div>
+
+                <h5 class="mb-3"><i class="bi bi-person-vcard me-2"></i>Data Mahasiswa</h5>
+
+                <div class="form-card-section">
+                    <div class="section-header">
+                        <h6 class="mb-0"><i class="bi bi-credit-card me-2"></i>Nomor Induk Mahasiswa</h6>
+                        <span class="required-badge">WAJIB</span>
+                    </div>
+                    <div class="input-group">
+                        <span class="input-group-text"><i class="bi bi-credit-card"></i></span>
+                        <input type="text" id="nimReadonly" class="form-control" readonly />
+                    </div>
+                    <small class="form-text text-muted mt-1 d-block">
+                        NIM telah diverifikasi pada tahap sebelumnya.
+                    </small>
+                </div>
+
+                <div class="form-card-section">
+                    <div class="section-header">
+                        <h6 class="mb-0"><i class="bi bi-person me-2"></i>Nama Lengkap</h6>
+                        <span class="required-badge">WAJIB</span>
+                    </div>
+                    <div class="input-group">
+                        <span class="input-group-text"><i class="bi bi-person"></i></span>
+                        <input type="text" id="nama" class="form-control" name="nama"
+                               placeholder="Nama lengkap Anda, contoh: Budi Santoso" required />
+                    </div>
+                </div>
+
+                <div class="form-card-section">
+                    <div class="section-header">
+                        <h6 class="mb-0"><i class="bi bi-journal-text me-2"></i>Judul Tugas Akhir</h6>
+                        <span class="required-badge">WAJIB</span>
+                    </div>
+
+                    <div class="judul-card-box">
+                        <div id="judulChoiceWrapper">
+                            <p class="text-muted small mb-3">
+                                <i class="bi bi-info-circle me-1"></i>
+                                Apakah ada perubahan judul dari pengajuan usulan judul sebelumnya?
+                            </p>
+
+                            <div class="row g-3">
+                                <div class="col-md-6">
+                                    <button type="button" id="btnPilihYa" class="judul-card-option" onclick="handleJudulChoice('ya')">
+                                        <div class="judul-card-icon judul-icon-yes">
+                                            <i class="bi bi-pencil-square"></i>
+                                        </div>
+                                        <div class="judul-card-content">
+                                            <div class="judul-card-title">Ya, ada perubahan judul</div>
+                                            <div class="judul-card-text">Saya ingin mengisi judul baru secara manual.</div>
+                                        </div>
+                                    </button>
+                                </div>
+
+                                <div class="col-md-6">
+                                    <button type="button" id="btnPilihTidak" class="judul-card-option" onclick="handleJudulChoice('tidak')">
+                                        <div class="judul-card-icon judul-icon-no">
+                                            <i class="bi bi-cloud-download"></i>
+                                        </div>
+                                        <div class="judul-card-content">
+                                            <div class="judul-card-title">Tidak, gunakan judul disetujui</div>
+                                            <div class="judul-card-text">Ambil judul dari data yang sudah disahkan.</div>
+                                        </div>
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div id="judulTextareaWrapper">
+                            <div id="judulFetchAlert" style="display:none;" class="alert py-2 px-3 mb-2" role="alert"></div>
+                            <div class="input-group">
+                                <span class="input-group-text"><i class="bi bi-journal-text"></i></span>
+                                <textarea id="judul" class="form-control" name="judul" rows="3"
+                                          placeholder="Judul tugas akhir/skripsi Anda akan muncul di sini..."
+                                          required></textarea>
+                            </div>
+
+                            <div id="alasanPerubahanWrapper" style="display:none; margin-top:0.75rem;">
+                                <div class="alert alert-warning py-2 px-3 mb-2" style="font-size:.85rem;">
+                                    <i class="bi bi-exclamation-circle-fill me-1"></i>
+                                    Karena Anda mengubah judul, Alasan perubahan judul akan direkam di sistem, dan Majelis Tugas Akhir akan mengkonfirmasi kepada dosen pembimbing. Jika alasan perubahan yang dituliskan tidak sesuai dengan apa yang dikomunikasikan oleh dosen pembimbing, <strong>maka perubahan judul tidak sah dan akan dikenakan sanksi akademik yang berlaku.</strong>
+                                </div>
+
+                                <label class="form-label fw-semibold" style="font-size:.88rem;">
+                                    <i class="bi bi-chat-left-text me-1"></i>Alasan Perubahan Judul <span class="text-danger">*</span>
+                                </label>
+                                <div class="input-group">
+                                    <span class="input-group-text"><i class="bi bi-pencil-square"></i></span>
+                                    <textarea id="alasanPerubahanJudul" class="form-control" rows="5"
+          placeholder="Contoh: Setelah diskusi dengan dosen pembimbing, ruang lingkup penelitian dipersempit pada aspek..."
+          maxlength="500"></textarea>
+                                </div>
+                                <small class="text-muted mt-1 d-block">
+                                    Tulis singkat dan jelas. Catatan ini akan tercatat di log riwayat revisi.
+                                </small>
+                            </div>
+
+                            <div class="mt-2 d-flex align-items-center gap-2">
+                                <button type="button" id="btnUbahPilihan"
+                                        class="btn btn-sm btn-outline-secondary"
+                                        onclick="resetJudulChoice()">
+                                    <i class="bi bi-arrow-counterclockwise me-1"></i>Ubah pilihan
+                                </button>
+                                <span id="judulModeLabel" class="text-muted small"></span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="form-card-section">
+                    <div class="section-header">
+                        <h6 class="mb-0"><i class="bi bi-person-workspace me-2"></i>Dosen Pembimbing</h6>
+                        <span class="required-badge">WAJIB</span>
+                    </div>
+                    <div class="input-group">
+                        <span class="input-group-text"><i class="bi bi-person-workspace"></i></span>
+                        <input type="text" id="dosen" class="form-control" name="dosen"
+                               placeholder="Nama dosen beserta gelar, contoh: Prof. Dr. John Doe, S.H., M.H."
+                               required />
+                    </div>
+                </div>
+
+                <div class="form-card-section">
+                    <div class="section-header">
+                        <h6 class="mb-0"><i class="bi bi-sliders me-2"></i>Detail Akademik</h6>
+                        <span class="required-badge">WAJIB</span>
+                    </div>
+                    <div class="row g-3">
+                        <div class="col-md-4">
+                            <label class="form-label fw-semibold">Konsentrasi</label>
+                            <div class="input-group">
+                                <span class="input-group-text"><i class="bi bi-bookmark"></i></span>
+                                <select id="konsentrasi" class="form-select" name="konsentrasi" required>
+                                    <option value="" disabled selected>Pilih konsentrasi</option>
+                                    <option value="Hukum Pidana">Hukum Pidana</option>
+                                    <option value="Hukum Perdata">Hukum Perdata</option>
+                                    <option value="HTN/HAN">HTN/HAN</option>
+                                    <option value="Hukum Internasional">Hukum Internasional</option>
+                                    <option value="Hukum Bisnis">Hukum Bisnis</option>
+                                </select>
+                            </div>
+                        </div>
+                        <div class="col-md-4">
+                            <label class="form-label fw-semibold">Semester</label>
+                            <div class="input-group">
+                                <span class="input-group-text"><i class="bi bi-calendar3"></i></span>
+                                <select id="semester" class="form-select" name="semester" required>
+                                    <option value="" disabled selected>Pilih semester</option>
+                                    <option value="Gasal">Gasal</option>
+                                    <option value="Genap">Genap</option>
+                                </select>
+                            </div>
+                        </div>
+                        <div class="col-md-4">
+    <label class="form-label fw-semibold">Tahun Akademik</label>
+    <div class="input-group">
+        <span class="input-group-text"><i class="bi bi-calendar"></i></span>
+        <select id="tahun_akademik" class="form-select" name="tahun_akademik" required>
+            <option value="" disabled selected>Pilih tahun akademik</option>
+        </select>
+    </div>
+</div>
+                    </div>
+                </div>
+
+                <div class="d-flex justify-content-between mt-4">
+                    <button type="button" class="btn btn-secondary" id="backToStep1Button">
+                        <i class="bi bi-arrow-left-circle me-1"></i> Kembali
+                    </button>
+                    <button type="button" class="btn btn-primary" id="btnLanjutStep3">
+                        Lanjut ke Upload Berkas <i class="bi bi-arrow-right-circle ms-1"></i>
+                    </button>
+                </div>
+            </div>
+
+            <!-- STEP 3: UPLOAD BERKAS -->
+            <div class="step" id="step3">
+
+                <div class="alert alert-warning d-flex align-items-start mb-4" role="alert">
+                    <i class="bi bi-exclamation-triangle-fill me-2" style="font-size:1.2rem;"></i>
+                    <div>
+                        <strong>Perhatian!</strong> Pastikan semua file memenuhi kriteria:
+                        <ul class="mb-0 mt-1">
+                            <li>KHS, KST dan TOEFL: maks <strong>2 MB</strong>, format <strong>PDF</strong></li>
+                            <li>Turnitin: maks <strong>5 MB</strong>, format <strong>PDF</strong> (Similaritas maks. 25%)</li>
+                            <li>Naskah: maks <strong>5 MB</strong>, format <strong>PDF/DOC/DOCX</strong></li>
+                            <li>PPT: maks <strong>5 MB</strong>, format <strong>PPT/PPTX</strong></li>
+                        </ul>
+                    </div>
+                </div>
+
+                <h5 class="mb-3"><i class="bi bi-folder-check me-2"></i>Upload Berkas Ujian</h5>
+
+                <div class="form-card-section">
+                    <div class="section-header">
+                        <h6 class="mb-0"><i class="bi bi-file-earmark-text me-2"></i>KHS — Kartu Hasil Studi</h6>
+                        <span class="required-badge">WAJIB</span>
+                    </div>
+                    <div id="khsDropArea" class="drop-area">
+                        <i class="bi bi-file-earmark-arrow-up fs-2 text-muted mb-2"></i>
+                        <p class="text-muted small mb-2">Seret & Lepas file PDF di sini</p>
+                        <input type="file" id="khsInput" name="khs" accept="application/pdf" required />
+                        <div id="khsInputDisplay" class="file-display"></div>
+                        <div class="progress-bar-sm"><div class="fill" id="khsProgressBar"></div></div>
+                    </div>
+                    <small class="text-muted mt-1 d-block">Format: PDF | Maks 2 MB</small>
+                </div>
+
+                <div class="form-card-section">
+                    <div class="section-header">
+                        <h6 class="mb-0"><i class="bi bi-file-earmark-text me-2"></i>KST — Kartu Studi Tetap</h6>
+                        <span class="required-badge">WAJIB</span>
+                    </div>
+                    <div id="kstDropArea" class="drop-area">
+                        <i class="bi bi-file-earmark-arrow-up fs-2 text-muted mb-2"></i>
+                        <p class="text-muted small mb-2">Seret & Lepas file PDF di sini</p>
+                        <input type="file" id="kstInput" name="kst" accept="application/pdf" required />
+                        <div id="kstInputDisplay" class="file-display"></div>
+                        <div class="progress-bar-sm"><div class="fill" id="kstProgressBar"></div></div>
+                    </div>
+                    <small class="text-muted mt-1 d-block">Format: PDF | Maks 2 MB</small>
+                </div>
+
+                <div class="form-card-section">
+                    <div class="section-header">
+                        <h6 class="mb-0"><i class="bi bi-file-earmark-bar-graph me-2"></i>Turnitin (Maks. 25%)</h6>
+                        <span class="required-badge">WAJIB</span>
+                    </div>
+                    <div id="turnitinDropArea" class="drop-area">
+                        <i class="bi bi-file-earmark-arrow-up fs-2 text-muted mb-2"></i>
+                        <p class="text-muted small mb-2">Seret & Lepas file PDF di sini</p>
+                        <input type="file" id="turnitinInput" name="turnitin" accept="application/pdf" required />
+                        <div id="turnitinInputDisplay" class="file-display"></div>
+                        <div class="progress-bar-sm"><div class="fill" id="turnitinProgressBar"></div></div>
+                    </div>
+                    <small class="text-muted mt-1 d-block">Format: PDF | Maks 5 MB | Similaritas maks. 25%</small>
+                </div>
+
+                <div class="form-card-section">
+                    <div class="section-header">
+                        <h6 class="mb-0"><i class="bi bi-file-earmark-check me-2"></i>Sertifikat TOEFL / Bukti Kursus</h6>
+                        <span class="required-badge">WAJIB</span>
+                    </div>
+                    <div id="toeflDropArea" class="drop-area">
+                        <i class="bi bi-file-earmark-arrow-up fs-2 text-muted mb-2"></i>
+                        <p class="text-muted small mb-2">Seret & Lepas file PDF di sini</p>
+                        <input type="file" id="toeflInput" name="toefl" accept="application/pdf" required />
+                        <div id="toeflInputDisplay" class="file-display"></div>
+                        <div class="progress-bar-sm"><div class="fill" id="toeflProgressBar"></div></div>
+                    </div>
+                    <small class="text-muted mt-1 d-block">Format: PDF | Maks 2 MB</small>
+                </div>
+
+                <div class="form-card-section">
+                    <div class="section-header">
+                        <h6 class="mb-0"><i class="bi bi-file-earmark-word me-2"></i>Naskah Seminar Proposal</h6>
+                        <span class="required-badge">WAJIB</span>
+                    </div>
+                    <div id="naskahDropArea" class="drop-area">
+                        <i class="bi bi-file-earmark-arrow-up fs-2 text-muted mb-2"></i>
+                        <p class="text-muted small mb-2">Seret & Lepas file PDF/DOC/DOCX di sini</p>
+                        <input type="file" id="naskahInput" name="naskah" accept=".pdf,.doc,.docx" required />
+                        <div id="naskahInputDisplay" class="file-display"></div>
+                        <div class="progress-bar-sm"><div class="fill" id="naskahProgressBar"></div></div>
+                    </div>
+                    <small class="text-muted mt-1 d-block">Format: PDF/DOC/DOCX | Maks 5 MB</small>
+                </div>
+
+                <div class="form-card-section">
+                    <div class="section-header">
+                        <h6 class="mb-0"><i class="bi bi-file-earmark-slides me-2"></i>File Presentasi (PPT)</h6>
+                        <span class="required-badge">WAJIB</span>
+                    </div>
+                    <div id="pptDropArea" class="drop-area">
+                        <i class="bi bi-file-earmark-arrow-up fs-2 text-muted mb-2"></i>
+                        <p class="text-muted small mb-2">Seret & Lepas file PPT/PPTX di sini</p>
+                        <input type="file" id="pptInput" name="ppt" accept=".ppt,.pptx" required />
+                        <div id="pptInputDisplay" class="file-display"></div>
+                        <div class="progress-bar-sm"><div class="fill" id="pptProgressBar"></div></div>
+                    </div>
+                    <small class="text-muted mt-1 d-block">Format: PPT/PPTX | Maks 5 MB</small>
+                </div>
+
+                <div class="d-flex justify-content-between mt-4">
+                    <button type="button" class="btn btn-secondary" id="backToStep2Button">
+                        <i class="bi bi-arrow-left-circle me-1"></i> Kembali
+                    </button>
+                    <button type="button" class="btn btn-primary" id="btnDaftar">
+                        <i class="bi bi-send-fill me-1"></i> Daftar
+                    </button>
+                </div>
+            </div>
+
+        </div>
+    </div>
+
+    <div class="modal fade" id="requirementsModal" tabindex="-1" aria-hidden="true">
+        <div class="modal-dialog modal-dialog-centered">
+            <div class="modal-content rounded-3">
+                <div class="modal-header bg-primary text-white">
+                    <h5 class="modal-title">Persyaratan Ujian Seminar Proposal</h5>
+                    <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal"></button>
+                </div>
+                <div class="modal-body">
+                    <ol>
+                        <li>Kartu Hasil Studi (KHS)</li>
+                        <li>Kartu Studi Tetap (KST)</li>
+                        <li>Hasil Cek Turnitin (maks. 25%)</li>
+                        <li>Sertifikat TOEFL / Bukti Kursus</li>
+                        <li>Naskah Seminar Proposal</li>
+                        <li>File Presentasi (PPT)</li>
+                    </ol>
+                </div>
+                <div class="modal-footer bg-light">
+                    <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Tutup</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+    <script>
+    (function() {
+    'use strict';
+
+    const SCRIPT_URL = "https://script.google.com/macros/s/AKfycbx8N_K7PEFKMPQVhvN1li2Ar7UN3PB-WEgkiTWyFUokhOtlbWEsuND7Kj-v-aBBPRGOAQ/exec";
+
+    let verifiedNim = "";
+    let isNimValid = false;
+    let isAngkatanLamaNim = false;
+    let judulMode = null;
+    let pendaftaranData = {};
+    let currentFolderId = null;
+    let uploadedFileCount = 0;
+    const totalFiles = 6;
+
+    // ── BARU: kunci proses submit agar tidak bisa dijalankan dua kali ──
+    let isSubmitting = false;
+    let submitDone   = false;
+    let isCheckingNim = false;
+
+    function showLoading() { document.getElementById('loadingOverlay').classList.add('visible'); }
+    function hideLoading() { document.getElementById('loadingOverlay').classList.remove('visible'); }
+
+    function updateWizard(step) {
+        document.querySelectorAll('.wizard-step').forEach((w, i) => {
+            w.classList.remove('active', 'completed');
+            if (i + 1 < step) w.classList.add('completed');
+            if (i + 1 === step) w.classList.add('active');
+        });
+
+        const bar = document.getElementById('progressBar');
+        if (step === 1) {
+            bar.style.width = "33%";
+            bar.textContent = "33% — Verifikasi NIM";
+            bar.classList.remove('bg-success');
+            bar.classList.add('bg-info');
+        } else if (step === 2) {
+            bar.style.width = "66%";
+            bar.textContent = "66% — Data Mahasiswa";
+            bar.classList.remove('bg-success');
+            bar.classList.add('bg-info');
+        } else {
+            bar.style.width = "100%";
+            bar.textContent = "100% — Upload Berkas";
+            bar.classList.remove('bg-info');
+            bar.classList.add('bg-success');
+        }
+    }
+
+    function showStep(n) {
+        document.querySelectorAll('.step').forEach(s => s.classList.remove('active'));
+        document.getElementById('step' + n).classList.add('active');
+        updateWizard(n);
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function formatTanggal(dateString) {
+        return new Date(dateString).toLocaleDateString('id-ID', {
+            day:'numeric', month:'long', year:'numeric', hour:'2-digit', minute:'2-digit'
+        });
+    }
+
+    function isAngkatanLama(nim) {
+        if (!nim || nim.length < 2) return false;
+        return parseInt(nim.substring(0, 2), 10) <= 22;
+    }
+
+    function getTahunAkademikBerjalan() {
+    const now   = new Date();
+    const year  = now.getFullYear();
+    const month = now.getMonth() + 1;
+    // Tahun akademik baru dimulai setiap Agustus
+    return month >= 8 ? year : year - 1;
+}
+
+function populateTahunAkademik() {
+    const sel   = document.getElementById('tahun_akademik');
+    const awal  = getTahunAkademikBerjalan();
+
+    sel.innerHTML = '<option value="" disabled>Pilih tahun akademik</option>';
+
+    // 4 tahun ke belakang sampai 1 tahun ke depan
+    for (let y = awal - 4; y <= awal + 1; y++) {
+        const opt = document.createElement('option');
+        opt.value = `${y}/${y + 1}`;
+        opt.textContent = `${y}/${y + 1}`;
+        sel.appendChild(opt);
+    }
+
+    // Pilih otomatis tahun akademik berjalan
+    sel.value = `${awal}/${awal + 1}`;
+}
+
+    function showNamaBadge(type, html) {
+        let badge = document.getElementById('namaBadge');
+        if (!badge) {
+            badge = document.createElement('small');
+            badge.id = 'namaBadge';
+            badge.className = 'form-text d-block mt-1';
+            document.getElementById('nama').closest('.form-card-section').appendChild(badge);
+        }
+        badge.className = `form-text d-block mt-1 text-${type}`;
+        badge.innerHTML = html;
+    }
+
+    function resetNamaField() {
+        const n = document.getElementById('nama');
+        if (!n) return;
+        n.value = '';
+        n.readOnly = false;
+        n.style.cssText = '';
+        n.placeholder = 'Nama lengkap Anda, contoh: Budi Santoso';
+        const b = document.getElementById('namaBadge');
+        if (b) b.remove();
+    }
+
+    function setJudulAlert(type, icon, message) {
+        const alertEl = document.getElementById('judulFetchAlert');
+        alertEl.className = `alert alert-${type} py-2 px-3 mb-2`;
+        alertEl.innerHTML = `<i class="${icon} me-1"></i>${message}`;
+        alertEl.style.display = 'block';
+    }
+
+    function clearJudulAlert() {
+        const alertEl = document.getElementById('judulFetchAlert');
+        alertEl.style.display = 'none';
+        alertEl.innerHTML = '';
+    }
+
+    function setJudulModeLabel(type, html) {
+        const lbl = document.getElementById('judulModeLabel');
+        lbl.className = `text-muted small judul-mode-${type}`;
+        lbl.innerHTML = html;
+    }
+
+    function resetJudulChoice() {
+        judulMode = null;
+
+        const wrapper = document.getElementById('judulTextareaWrapper');
+        const ta      = document.getElementById('judul');
+        const btnYa   = document.getElementById('btnPilihYa');
+        const btnTdk  = document.getElementById('btnPilihTidak');
+
+        const choiceWrap = document.getElementById('judulChoiceWrapper');
+        if (choiceWrap) choiceWrap.style.display = '';
+
+        const btn = document.getElementById('btnUbahPilihan');
+        if (btn) btn.style.display = '';
+
+        wrapper.classList.remove('show');
+
+        ta.value = '';
+        ta.readOnly = false;
+        ta.classList.remove('auto-filled');
+        ta.placeholder = 'Judul tugas akhir/skripsi Anda akan muncul di sini...';
+
+        btnYa.classList.remove('active-yes', 'active-no');
+        btnTdk.classList.remove('active-yes', 'active-no');
+
+        clearJudulAlert();
+
+        const lbl = document.getElementById('judulModeLabel');
+        lbl.className = 'text-muted small';
+        lbl.innerHTML = '';
+
+        const alasanWrapper = document.getElementById('alasanPerubahanWrapper');
+        const alasanInput   = document.getElementById('alasanPerubahanJudul');
+        if (alasanInput) alasanInput.value = '';
+        if (alasanWrapper) alasanWrapper.style.display = 'none';
+    }
+
+    function aktivasiBypassManual() {
+        document.getElementById('judulChoiceWrapper').style.display = 'none';
+        const btn = document.getElementById('btnUbahPilihan');
+        if (btn) btn.style.display = 'none';
+
+        const wrapper  = document.getElementById('judulTextareaWrapper');
+        const textarea = document.getElementById('judul');
+        const alertEl  = document.getElementById('judulFetchAlert');
+
+        textarea.value = '';
+        textarea.readOnly = false;
+        textarea.classList.remove('auto-filled');
+        textarea.placeholder = 'Masukkan judul tugas akhir/skripsi Anda';
+        wrapper.classList.add('show');
+
+        alertEl.className = 'alert alert-secondary py-2 px-3 mb-2';
+        alertEl.innerHTML = '<i class="bi bi-person-check-fill me-1"></i>Angkatan Anda dapat mengisi judul secara langsung.';
+        alertEl.style.display = 'block';
+
+        judulMode = 'bypass';
+        setJudulModeLabel('yes', '<i class="bi bi-person-check text-success me-1"></i>Mode aktif: input manual');
+    }
+
+    async function fetchNamaByNIM(nim) {
+        const namaInput = document.getElementById('nama');
+        if (!namaInput || !nim) return;
+
+        namaInput.placeholder = 'Mengambil nama dari sistem...';
+        namaInput.classList.add('border-warning');
+        namaInput.style.backgroundColor = '#fff8e1';
+
+        try {
+            const fd = new FormData();
+            fd.append('action', 'getNamaByNIM');
+            fd.append('nim', nim);
+
+            const response = await fetch(SCRIPT_URL, { method: 'POST', body: fd });
+            const result = await response.json();
+
+            namaInput.classList.remove('border-warning');
+            namaInput.style.backgroundColor = '';
+
+            if (result.success && result.nama) {
+                namaInput.value = result.nama;
+                namaInput.readOnly = true;
+                namaInput.style.backgroundColor = '#f0fff4';
+                namaInput.style.borderColor = '#28a745';
+                namaInput.style.color = '#155724';
+                showNamaBadge('success', '<i class="bi bi-check-circle-fill me-1"></i>Nama diambil otomatis dari data pengajuan judul.');
+            } else {
+                namaInput.readOnly = false;
+                namaInput.style.cssText = '';
+                namaInput.placeholder = 'Masukkan nama lengkap Anda, contoh: Budi Santoso';
+                showNamaBadge('warning', '<i class="bi bi-exclamation-triangle-fill me-1"></i>Nama tidak ditemukan di sistem, silakan isi manual.');
+            }
+        } catch {
+            namaInput.classList.remove('border-warning');
+            namaInput.style.cssText = '';
+            namaInput.readOnly = false;
+            namaInput.placeholder = 'Masukkan nama lengkap Anda, contoh: Budi Santoso';
+            showNamaBadge('danger', '<i class="bi bi-x-circle-fill me-1"></i>Gagal mengambil nama. Silakan isi manual.');
+        }
+    }
+
+    async function fetchApprovedTitle() {
+        const nim = document.getElementById('nimReadonly').value.trim() || document.getElementById('nim').value.trim();
+        const alertEl = document.getElementById('judulFetchAlert');
+        const ta = document.getElementById('judul');
+        if (!nim) return;
+
+        alertEl.style.display = 'none';
+
+        try {
+            const fd = new FormData();
+            fd.append('action', 'getApprovedTitle');
+            fd.append('nim', nim);
+
+            const res = await fetch(SCRIPT_URL, { method: 'POST', body: fd });
+            const result = await res.json();
+
+            if (result.success && result.judul) {
+                ta.value = result.judul;
+                ta.readOnly = true;
+                ta.classList.add('auto-filled');
+                alertEl.className = 'alert alert-success py-2 px-3 mb-2';
+                alertEl.innerHTML = '<i class="bi bi-check-circle-fill me-1"></i><strong>Judul berhasil diambil</strong> dari data yang telah disetujui.';
+                alertEl.style.display = 'block';
+            } else if (result.success && !result.judul) {
+                ta.readOnly = false;
+                ta.classList.remove('auto-filled');
+                ta.placeholder = 'Belum ada judul disetujui — silakan isi manual';
+                alertEl.className = 'alert alert-warning py-2 px-3 mb-2';
+                alertEl.innerHTML = '<i class="bi bi-exclamation-triangle-fill me-1"></i>NIM ditemukan, namun <strong>belum ada judul yang disetujui</strong>. Silakan isi manual.';
+                alertEl.style.display = 'block';
+                setTimeout(() => ta.focus(), 100);
+            } else {
+                throw new Error(result.error || 'Data tidak ditemukan');
+            }
+        } catch (error) {
+            ta.readOnly = false;
+            ta.classList.remove('auto-filled');
+            ta.placeholder = 'Gagal mengambil judul — silakan isi manual';
+            alertEl.className = 'alert alert-danger py-2 px-3 mb-2';
+            alertEl.innerHTML = `<i class="bi bi-x-circle-fill me-1"></i>Gagal mengambil judul: ${error.message}`;
+            alertEl.style.display = 'block';
+            setTimeout(() => ta.focus(), 100);
+        }
+    }
+
+    async function handleJudulChoice(choice) {
+        judulMode = choice;
+
+        const btnYa   = document.getElementById('btnPilihYa');
+        const btnTdk  = document.getElementById('btnPilihTidak');
+        const wrapper = document.getElementById('judulTextareaWrapper');
+        const ta      = document.getElementById('judul');
+        const alasanWrapper = document.getElementById('alasanPerubahanWrapper');
+        const alasanInput   = document.getElementById('alasanPerubahanJudul');
+
+        btnYa.classList.remove('active-yes', 'active-no');
+        btnTdk.classList.remove('active-yes', 'active-no');
+        clearJudulAlert();
+
+        ta.value = '';
+        ta.readOnly = false;
+        ta.classList.remove('auto-filled');
+        ta.placeholder = 'Masukkan judul tugas akhir/skripsi Anda';
+
+        if (alasanInput) alasanInput.value = '';
+        if (alasanWrapper) alasanWrapper.style.display = 'none';
+
+        wrapper.classList.add('show');
+
+        if (choice === 'ya') {
+            btnYa.classList.add('active-yes');
+
+            setJudulModeLabel('yes',
+                '<i class="bi bi-pencil-square text-success me-1"></i>Mode aktif: isi judul baru secara manual'
+            );
+            setJudulAlert('info', 'bi bi-info-circle-fill',
+                'Silakan isi judul tugas akhir yang baru.'
+            );
+
+            ta.placeholder = 'Ketik judul tugas akhir/skripsi yang baru';
+
+            if (alasanWrapper) alasanWrapper.style.display = 'block';
+
+            setTimeout(() => ta.focus(), 250);
+            return;
+        }
+
+        btnTdk.classList.add('active-no');
+        if (alasanWrapper) alasanWrapper.style.display = 'none';
+
+        setJudulModeLabel('no',
+            '<i class="bi bi-cloud-download text-primary me-1"></i>Mode aktif: ambil judul dari sistem'
+        );
+
+        ta.readOnly = true;
+        ta.placeholder = 'Sedang mengambil judul dari sistem...';
+        ta.classList.add('auto-filled');
+
+        const nim = document.getElementById('nimReadonly').value.trim() || document.getElementById('nim').value.trim();
+        if (!nim || nim.length < 5) {
+            ta.readOnly = false;
+            ta.classList.remove('auto-filled');
+            ta.placeholder = 'NIM belum diisi...';
+            setJudulAlert('warning', 'bi bi-exclamation-triangle-fill',
+                'Silakan isi <strong>NIM</strong> terlebih dahulu.'
+            );
+            setTimeout(() => ta.focus(), 100);
+            return;
+        }
+
+        setJudulAlert('secondary', 'bi bi-hourglass-split',
+            'Mengambil judul yang telah disetujui, mohon tunggu...'
+        );
+        await fetchApprovedTitle();
+    }
+
+    function goToStep2() {
+        if (!isNimValid) {
+            Swal.fire({
+                icon: 'error',
+                title: 'NIM belum tervalidasi',
+                text: 'Silakan verifikasi NIM terlebih dahulu.'
+            });
+            return;
+        }
+
+        document.getElementById('nimReadonly').value = document.getElementById('nim').value.trim();
+        showStep(2);
+
+        if (isAngkatanLamaNim) {
+            aktivasiBypassManual();
+        }
+    }
+
+    function goToStep3() {
+        const fields = ['nama', 'dosen', 'konsentrasi', 'semester', 'tahun_akademik', 'judul'];
+        for (const id of fields) {
+            const el = document.getElementById(id);
+            if (!el || !el.value.trim()) {
+                Swal.fire({
+                    icon: 'warning',
+                    title: 'Data Belum Lengkap',
+                    text: 'Silakan lengkapi semua data terlebih dahulu.'
+                });
+                el && el.focus();
+                return;
+            }
+        }
+
+        if (judulMode === 'ya') {
+            const alasanEl = document.getElementById('alasanPerubahanJudul');
+            const alasan = alasanEl ? alasanEl.value.trim() : '';
+            if (!alasan || alasan.length < 10) {
+                Swal.fire({
+                    icon: 'warning',
+                    title: 'Alasan Belum Diisi',
+                    text: 'Mohon isi alasan perubahan judul minimal 10 karakter.'
+                });
+                alasanEl && alasanEl.focus();
+                return;
+            }
+        }
+
+        pendaftaranData = {
+            nim: document.getElementById('nimReadonly').value.trim() || document.getElementById('nim').value.trim(),
+            nama: document.getElementById('nama').value.trim(),
+            judul: document.getElementById('judul').value.trim(),
+            dosen: document.getElementById('dosen').value.trim(),
+            konsentrasi: document.getElementById('konsentrasi').value,
+            semester: document.getElementById('semester').value,
+            tahun_akademik: document.getElementById('tahun_akademik').value.trim(),
+            perubahan_judul: (judulMode === 'ya') ? 'ya' : 'tidak',
+            alasan_perubahan_judul: (judulMode === 'ya')
+                ? document.getElementById('alasanPerubahanJudul').value.trim()
+                : ''
+        };
+
+        showStep(3);
+    }
+
+    async function verifyNIM() {
+    if (isCheckingNim) return;
+
+
+        const nim = document.getElementById('nim').value.trim();
+        const nimInput = document.getElementById('nim');
+        const btnVerifikasi = document.getElementById('btnVerifikasiNim');
+
+        if (nim.length < 5) {
+            Swal.fire({
+                icon: 'warning',
+                title: 'NIM belum lengkap',
+                text: 'Silakan masukkan NIM terlebih dahulu.'
+            });
+            return;
+        }
+
+        isCheckingNim = true;
+    nimInput.readOnly = true;    // kunci kolom selama pemeriksaan
+    btnVerifikasi.disabled = true;
+    btnVerifikasi.innerHTML = '<span class="spinner-border spinner-border-sm me-1" role="status"></span> Memeriksa...';
+
+
+        nimInput.classList.remove('valid', 'invalid');
+        nimInput.classList.add('checking');
+        const nimHelp = document.getElementById('nimHelp');
+        nimHelp.className = 'form-text text-warning mt-1 d-block';
+        nimHelp.innerHTML = '<i class="bi bi-hourglass-split"></i> Memeriksa NIM...';
+
+        try {
+            const fd = new FormData();
+            fd.append('action', 'checkNIM');
+            fd.append('nim', nim);
+
+            const response = await fetch(SCRIPT_URL, { method: 'POST', body: fd });
+            const result = await response.json();
+
+            nimInput.classList.remove('checking');
+
+            if (result.success && result.exists) {
+                nimInput.classList.add('invalid');
+                isNimValid = false;
+                verifiedNim = "";
+                isAngkatanLamaNim = false;
+
+                nimHelp.className = 'form-text text-danger mt-1 d-block';
+                nimHelp.innerHTML = `<i class="bi bi-x-circle-fill"></i> NIM sudah terdaftar atas nama <strong>${result.data.nama}</strong> pada ${formatTanggal(result.data.tanggal)}.`;
+
+                document.getElementById('nimVerifiedBadge').style.display = 'none';
+                document.getElementById('btnLanjutStep2').disabled = true;
+                return;
+            }
+
+            if (result.success && !result.exists) {
+
+                const angkatanLama = isAngkatanLama(nim);
+
+                if (!result.nimDitemukan && !angkatanLama) {
+                    nimInput.classList.add('invalid');
+                    isNimValid = false;
+                    verifiedNim = "";
+
+                    nimHelp.className = 'form-text text-danger mt-1 d-block';
+                    nimHelp.innerHTML = '<i class="bi bi-x-circle-fill"></i> NIM tidak ditemukan dalam data pengajuan judul. Pastikan NIM Anda sudah mengajukan judul terlebih dahulu.';
+
+                    document.getElementById('nimVerifiedBadge').style.display = 'block';
+                    document.getElementById('nimVerifiedBadge').innerHTML = `
+                        <div class="alert alert-danger py-2 px-3 mb-0">
+                            <i class="bi bi-exclamation-octagon me-1"></i>
+                            NIM tidak ditemukan dalam sistem pengajuan judul.
+                        </div>
+                    `;
+                    document.getElementById('btnLanjutStep2').disabled = true;
+                    return;
+                }
+
+                if (!angkatanLama && !result.kesediaanPembimbing) {
+                    nimInput.classList.add('invalid');
+                    isNimValid = false;
+                    verifiedNim = "";
+
+                    nimHelp.className = 'form-text text-danger mt-1 d-block';
+                    nimHelp.innerHTML = '<i class="bi bi-x-circle-fill"></i> Kesediaan Pembimbing belum diunggah. Silakan lengkapi terlebih dahulu sebelum mendaftar ujian.';
+
+                    document.getElementById('nimVerifiedBadge').style.display = 'block';
+                    document.getElementById('nimVerifiedBadge').innerHTML = `
+                        <div class="alert alert-warning py-2 px-3 mb-0">
+                            <i class="bi bi-exclamation-triangle-fill me-1"></i>
+                            <strong>Belum bisa melanjutkan.</strong> Upload <strong>Kesediaan Pembimbing</strong>
+                            pada form pengajuan judul Anda terlebih dahulu.
+                        </div>
+                    `;
+                    document.getElementById('btnLanjutStep2').disabled = true;
+                    return;
+                }
+
+                nimInput.classList.add('valid');
+                isNimValid = true;
+                verifiedNim = nim;
+                isAngkatanLamaNim = angkatanLama && !result.nimDitemukan;
+
+                nimHelp.className = 'form-text text-success mt-1 d-block';
+                nimHelp.innerHTML = '<i class="bi bi-check-circle-fill"></i> NIM valid dan siap dilanjutkan ke data mahasiswa.';
+
+                document.getElementById('nimVerifiedBadge').style.display = 'block';
+                document.getElementById('nimVerifiedBadge').innerHTML = `
+                    <div class="alert alert-success py-2 px-3 mb-0">
+                        <i class="bi bi-shield-check me-1"></i>
+                        Verifikasi berhasil. Anda dapat melanjutkan ke tahap berikutnya.
+                    </div>
+                `;
+
+                document.getElementById('btnLanjutStep2').disabled = false;
+
+                const dosenInput = document.getElementById('dosen');
+                if (result.dosen) {
+                    dosenInput.value = result.dosen;
+                    dosenInput.readOnly = true;
+                    dosenInput.style.backgroundColor = '#f0fff4';
+                    dosenInput.style.borderColor = '#28a745';
+                    dosenInput.style.color = '#155724';
+
+                    let dosenBadge = document.getElementById('dosenBadge');
+                    if (!dosenBadge) {
+                        dosenBadge = document.createElement('small');
+                        dosenBadge.id = 'dosenBadge';
+                        dosenBadge.className = 'form-text d-block mt-1';
+                        dosenInput.closest('.form-card-section').appendChild(dosenBadge);
+                    }
+                    dosenBadge.className = 'form-text d-block mt-1 text-success';
+                    dosenBadge.innerHTML = '<i class="bi bi-check-circle-fill me-1"></i>Dosen pembimbing diambil otomatis dari data pengajuan judul yang disetujui.';
+                } else {
+                    dosenInput.readOnly = false;
+                    dosenInput.style.cssText = '';
+                    const dosenBadge = document.getElementById('dosenBadge');
+                    if (dosenBadge) dosenBadge.remove();
+                }
+
+                const konsentrasiSelect = document.getElementById('konsentrasi');
+                if (result.konsentrasi) {
+                    const opsi = Array.from(konsentrasiSelect.options).map(o => o.value);
+                    const cocok = opsi.find(o => o.toLowerCase().trim() === result.konsentrasi.toLowerCase().trim());
+
+                    if (cocok) {
+                        konsentrasiSelect.value = cocok;
+                        konsentrasiSelect.disabled = true;
+                        konsentrasiSelect.style.backgroundColor = '#f0fff4';
+                        konsentrasiSelect.style.borderColor = '#28a745';
+                        konsentrasiSelect.style.color = '#155724';
+
+                        let konsBadge = document.getElementById('konsentrasiBadge');
+                        if (!konsBadge) {
+                            konsBadge = document.createElement('small');
+                            konsBadge.id = 'konsentrasiBadge';
+                            konsBadge.className = 'form-text d-block mt-1 text-success';
+                            konsentrasiSelect.parentElement.parentElement.appendChild(konsBadge);
+                        }
+                        konsBadge.innerHTML = '<i class="bi bi-check-circle-fill me-1"></i>Diambil otomatis dari data pengajuan judul.';
+                    } else {
+                        konsentrasiSelect.disabled = false;
+                        konsentrasiSelect.style.cssText = '';
+                    }
+                } else {
+                    konsentrasiSelect.disabled = false;
+                    konsentrasiSelect.style.cssText = '';
+                    const konsBadge = document.getElementById('konsentrasiBadge');
+                    if (konsBadge) konsBadge.remove();
+                }
+
+                const namaInput = document.getElementById('nama');
+                if (result.nama) {
+                    namaInput.value = result.nama;
+                    namaInput.readOnly = true;
+                    namaInput.style.backgroundColor = '#f0fff4';
+                    namaInput.style.borderColor = '#28a745';
+                    namaInput.style.color = '#155724';
+                    showNamaBadge('success', '<i class="bi bi-check-circle-fill me-1"></i>Nama diambil otomatis dari data pengajuan judul.');
+                } else {
+                    namaInput.readOnly = false;
+                    namaInput.style.cssText = '';
+                    namaInput.placeholder = 'Masukkan nama lengkap Anda, contoh: Budi Santoso';
+                    showNamaBadge('warning', '<i class="bi bi-exclamation-triangle-fill me-1"></i>Nama tidak ditemukan di sistem, silakan isi manual.');
+                }
+
+                return;
+            }
+
+            throw new Error(result.error || 'Gagal memeriksa NIM');
+
+        } catch (error) {
+            nimInput.classList.remove('checking');
+            nimInput.classList.add('invalid');
+            isNimValid = false;
+            verifiedNim = "";
+            document.getElementById('btnLanjutStep2').disabled = true;
+            nimHelp.className = 'form-text text-danger mt-1 d-block';
+            nimHelp.innerHTML = '<i class="bi bi-exclamation-triangle-fill"></i> Gagal memeriksa NIM. Silakan coba lagi.';
+
+        } finally {
+        isCheckingNim = false;
+        nimInput.readOnly = false;
+        btnVerifikasi.disabled = false;
+        btnVerifikasi.innerHTML = '<i class="bi bi-search me-1"></i> Verifikasi';
+    }
+    }
+
+    /**
+     * BARU — Pre-flight check tepat sebelum upload berkas.
+     * Mencegah kasus: NIM diverifikasi 10 menit lalu, lalu ada yang mendaftar
+     * dengan NIM sama di sela-sela waktu itu.
+     * Mengembalikan { ok:true } atau { ok:false, reason:'duplicate'|'error', message }
+     */
+    async function preflightCheckNIM(nim) {
+        try {
+            const fd = new FormData();
+            fd.append('action', 'checkNIM');
+            fd.append('nim', nim);
+
+            const res = await fetch(SCRIPT_URL, { method: 'POST', body: fd });
+            const result = await res.json();
+
+            if (result.success && result.exists) {
+                return {
+                    ok: false,
+                    reason: 'duplicate',
+                    message: `NIM ${nim} sudah terdaftar atas nama <strong>${result.data.nama}</strong>` +
+                             (result.data.tanggal ? ` pada ${formatTanggal(result.data.tanggal)}` : '') + '.'
+                };
+            }
+            return { ok: true };
+        } catch (err) {
+            // Jaringan bermasalah — jangan blokir, biar guard server yang memutuskan
+            return { ok: true, warning: err.message };
+        }
+    }
+
+    /** BARU — reset seluruh form ke kondisi awal setelah sukses/duplikat */
+    function resetFormPenuh() {
+        document.querySelectorAll('input[type="file"]').forEach(i => i.value = '');
+        document.querySelectorAll('.file-display').forEach(d => d.innerHTML = '');
+        document.querySelectorAll('.fill').forEach(b => {
+            b.style.width = '0%';
+            b.classList.remove('danger', 'warning');
+        });
+
+        pendaftaranData = {};
+        currentFolderId = null;
+        uploadedFileCount = 0;
+        verifiedNim = "";
+        isNimValid = false;
+        isAngkatanLamaNim = false;
+        submitDone = false;
+
+        document.getElementById('nim').value = '';
+        document.getElementById('nimReadonly').value = '';
+        document.getElementById('nama').value = '';
+        document.getElementById('dosen').value = '';
+        document.getElementById('konsentrasi').value = '';
+        document.getElementById('semester').value = '';
+        populateTahunAkademik();
+        document.getElementById('judul').value = '';
+
+        const dosenInput = document.getElementById('dosen');
+        dosenInput.readOnly = false;
+        dosenInput.style.cssText = '';
+        const dosenBadge = document.getElementById('dosenBadge');
+        if (dosenBadge) dosenBadge.remove();
+
+        const konsentrasiSelect = document.getElementById('konsentrasi');
+        konsentrasiSelect.disabled = false;
+        konsentrasiSelect.style.cssText = '';
+        const konsBadge = document.getElementById('konsentrasiBadge');
+        if (konsBadge) konsBadge.remove();
+
+        document.getElementById('nim').classList.remove('valid', 'invalid', 'checking');
+        document.getElementById('nimHelp').innerHTML = 'NIM akan diverifikasi sebelum Anda melanjutkan ke data mahasiswa.';
+        document.getElementById('nimHelp').className = 'form-text text-muted mt-1 d-block';
+        document.getElementById('btnLanjutStep2').disabled = true;
+        document.getElementById('nimVerifiedBadge').style.display = 'none';
+
+        resetNamaField();
+        resetJudulChoice();
+        showStep(1);
+    }
+
+    function convertFileToBase64(file) {
+        return new Promise((resolve, reject) => {
+            const reader = new FileReader();
+            reader.onload = () => resolve(reader.result.split(',')[1]);
+            reader.onerror = e => reject(e);
+            reader.readAsDataURL(file);
+        });
+    }
+
+    async function uploadFileForField(fieldName, folderName, retryCount = 0) {
+        const MAX_RETRIES = 3;
+        const fileInput = document.querySelector(`input[name="${fieldName}"]`);
+        if (!fileInput || !fileInput.files[0]) return null;
+
+        const file = fileInput.files[0];
+        const display = document.getElementById(fileInput.id + 'Display');
+        const progressEl = document.getElementById(fieldName + 'ProgressBar');
+
+        if (retryCount === 0) {
+            display.innerHTML = `<span class="spinner"></span> Mengunggah ${file.name}...`;
+            display.classList.remove('text-success','text-danger');
+            display.classList.add('text-primary');
+            progressEl.style.width = '0%';
+            const step = ['khs','kst','turnitin','toefl','naskah','ppt'].indexOf(fieldName) + 1;
+            const txt = document.getElementById('uploadStatusText');
+            if (txt) txt.innerText = `(${step}/${totalFiles}) Mengunggah: ${file.name}...`;
+        }
+
+        const base64 = await convertFileToBase64(file);
+        const fd = new FormData();
+        fd.append("action","uploadFile");
+        if (currentFolderId) fd.append("folderId", currentFolderId);
+        else fd.append("folderName", folderName);
+        fd.append("field", fieldName);
+        fd.append("file", base64);
+        fd.append("nama", pendaftaranData.nama || '');
+        fd.append("nim", pendaftaranData.nim || '');
+        fd.append("originalName", file.name);
+
+        let interval;
+        try {
+            let progress = 0;
+            interval = setInterval(() => {
+                progress += 10;
+                if (progress <= 100) progressEl.style.width = `${progress}%`;
+                else clearInterval(interval);
+            }, 100);
+
+            const controller = new AbortController();
+            const tid = setTimeout(() => controller.abort(), 60000);
+
+            let response;
+            try {
+                response = await fetch(SCRIPT_URL, { method:"POST", body:fd, signal:controller.signal });
+            } finally {
+                clearTimeout(tid);
+            }
+
+            const result = await response.json();
+            clearInterval(interval);
+            progressEl.style.width = '100%';
+
+            if (!result.success) throw new Error(result.error || "Upload gagal");
+            if (result.folderId && !currentFolderId) currentFolderId = result.folderId;
+
+            display.innerHTML = `<span class="text-success fw-bold">✓ ${file.name}</span>`;
+            progressEl.classList.remove('danger','warning');
+            uploadedFileCount++;
+
+            const globalEl = document.getElementById('globalProgressBar');
+            if (globalEl) {
+                const pct = (uploadedFileCount / totalFiles) * 100;
+                globalEl.style.width = `${pct}%`;
+            }
+
+            return result.link;
+        } catch (error) {
+            if (interval) clearInterval(interval);
+            if (retryCount < MAX_RETRIES) {
+                display.innerHTML = `<span class="spinner"></span> Mencoba ulang ${file.name}... (${retryCount+1}/${MAX_RETRIES})`;
+                await new Promise(r => setTimeout(r, 2000 * (retryCount + 1)));
+                return uploadFileForField(fieldName, folderName, retryCount + 1);
+            }
+            display.innerHTML = `<span class="text-danger fw-bold">❌ Gagal mengunggah ${file.name}</span>`;
+            progressEl.classList.add('danger');
+            throw new Error(`Gagal upload ${fieldName}: ${error.message}`);
+        }
+    }
+
+    document.querySelectorAll('.drop-area').forEach(dropArea => {
+        const fileInput = dropArea.querySelector('input[type="file"]');
+        const display = dropArea.querySelector('.file-display');
+        const progressEl = dropArea.querySelector('.fill');
+
+        dropArea.addEventListener('click', () => fileInput.click());
+
+        ['dragenter','dragover','dragleave','drop'].forEach(ev => {
+            dropArea.addEventListener(ev, e => { e.preventDefault(); e.stopPropagation(); });
+        });
+        ['dragenter','dragover'].forEach(ev =>
+            dropArea.addEventListener(ev, () => dropArea.classList.add('drag-over')));
+        ['dragleave','drop'].forEach(ev =>
+            dropArea.addEventListener(ev, () => dropArea.classList.remove('drag-over')));
+
+        dropArea.addEventListener('drop', e => {
+            const files = e.dataTransfer.files;
+            if (files.length > 0) {
+                fileInput.files = files;
+                fileInput.dispatchEvent(new Event('change'));
+            }
+        });
+
+        fileInput.addEventListener('change', function(event) {
+            const file = event.target.files[0];
+            display.innerHTML = "";
+            this.setCustomValidity('');
+            this.closest('.drop-area').classList.remove('border-danger');
+            progressEl.style.width = '0%';
+            progressEl.classList.remove('danger','warning');
+
+            if (!file) {
+                display.innerHTML = '<span class="text-muted">Tidak ada file terpilih.</span>';
+                return;
+            }
+
+            const isLarge = ['naskahInput','pptInput','turnitinInput'].includes(this.id);
+            const maxSize = isLarge ? 5*1024*1024 : 2*1024*1024;
+            const maxSizeTxt = isLarge ? '5 MB' : '2 MB';
+
+            if (file.size > maxSize) {
+                Swal.fire({ title:'Ukuran File Terlalu Besar', text:`${file.name} melebihi batas ${maxSizeTxt}.`, icon:'warning' });
+                display.innerHTML = `<span class="text-danger fw-bold">❌ ${file.name} (Ukuran melebihi batas)</span>`;
+                this.setCustomValidity('Terlalu besar');
+                this.value = '';
+                progressEl.classList.add('danger');
+                progressEl.style.width = '100%';
+                return;
+            }
+
+            const allowedMap = {
+                khsInput:['pdf'], kstInput:['pdf'], turnitinInput:['pdf'], toeflInput:['pdf'],
+                naskahInput:['pdf','doc','docx'], pptInput:['ppt','pptx']
+            };
+
+            const ext = file.name.split('.').pop().toLowerCase();
+            if (!allowedMap[this.id]?.includes(ext)) {
+                Swal.fire({ title:'Format Tidak Valid', text:`${file.name} tidak sesuai format yang diizinkan.`, icon:'warning' });
+                display.innerHTML = `<span class="text-danger fw-bold">❌ ${file.name} (Format tidak valid)</span>`;
+                this.setCustomValidity('Format tidak valid');
+                this.value = '';
+                progressEl.classList.add('danger');
+                progressEl.style.width = '100%';
+                return;
+            }
+
+            display.innerHTML = `<span class="text-success fw-bold">✓ ${file.name}</span>`;
+            progressEl.style.width = '100%';
+        });
+    });
+
+    document.getElementById('btnVerifikasiNim').addEventListener('click', verifyNIM);
+
+    document.getElementById('nim').addEventListener('input', function() {
+    const bersih = this.value.replace(/\D/g, '');
+if (this.value !== bersih) this.value = bersih;
+        isNimValid = false;
+        verifiedNim = "";
+        isAngkatanLamaNim = false;
+        document.getElementById('btnLanjutStep2').disabled = true;
+        document.getElementById('nimVerifiedBadge').style.display = 'none';
+        this.classList.remove('valid', 'invalid', 'checking');
+        const nimHelp = document.getElementById('nimHelp');
+        nimHelp.className = 'form-text text-muted mt-1 d-block';
+        nimHelp.textContent = 'NIM akan diverifikasi sebelum Anda melanjutkan ke data mahasiswa.';
+        resetNamaField();
+
+        const dosenInput = document.getElementById('dosen');
+        dosenInput.value = '';
+        dosenInput.readOnly = false;
+        dosenInput.style.cssText = '';
+        const dosenBadge = document.getElementById('dosenBadge');
+        if (dosenBadge) dosenBadge.remove();
+
+        const konsentrasiSelect = document.getElementById('konsentrasi');
+        konsentrasiSelect.value = '';
+        konsentrasiSelect.disabled = false;
+        konsentrasiSelect.style.cssText = '';
+        const konsBadge = document.getElementById('konsentrasiBadge');
+        if (konsBadge) konsBadge.remove();
+    });
+
+    document.getElementById('nim').addEventListener('keydown', function(e) {
+        if (e.key === 'Enter') {
+            e.preventDefault();
+            verifyNIM();
+        }
+    });
+
+    document.getElementById('btnLanjutStep2').addEventListener('click', () => {
+        if (!isNimValid) {
+            Swal.fire({
+                icon: 'error',
+                title: 'Verifikasi belum berhasil',
+                text: 'Silakan verifikasi NIM terlebih dahulu.'
+            });
+            return;
+        }
+        document.getElementById('nimReadonly').value = verifiedNim;
+        resetJudulChoice();
+        showStep(2);
+        if (isAngkatanLamaNim) aktivasiBypassManual();
+    });
+
+    document.getElementById('backToStep1Button').addEventListener('click', () => {
+        resetJudulChoice();
+        showStep(1);
+    });
+
+    document.getElementById('btnLanjutStep3').addEventListener('click', () => {
+        goToStep3();
+    });
+
+    document.getElementById('backToStep2Button').addEventListener('click', () => {
+        showStep(2);
+    });
+
+    // ========================================================================
+    //  TOMBOL DAFTAR — VERSI ANTI-DUPLIKAT
+    // ========================================================================
+    document.getElementById('btnDaftar').addEventListener('click', async function() {
+        const btnDaftar = this;
+
+        // ── Kunci 1: proses sedang berjalan ──
+        if (isSubmitting) return;
+
+        // ── Kunci 2: sudah pernah sukses di sesi ini ──
+        if (submitDone) {
+            Swal.fire({
+                icon: 'info',
+                title: 'Sudah Terdaftar',
+                text: 'Pendaftaran Anda sudah tersimpan. Muat ulang halaman jika ingin mendaftarkan NIM lain.'
+            });
+            return;
+        }
+
+        const fields = ['khs','kst','turnitin','toefl','naskah','ppt'];
+        const errors = [];
+
+        fields.forEach(f => {
+            const input = document.querySelector(`input[name="${f}"]`);
+            if (!input || !input.files[0]) errors.push(`<li>${f.toUpperCase()}: Belum memilih file.</li>`);
+        });
+
+        if (errors.length) {
+            Swal.fire({
+                title:'⚠️ Berkas Belum Lengkap',
+                html:`<ul class="text-start">${errors.join('')}</ul>`,
+                icon:'error'
+            });
+            return;
+        }
+
+        const confirm = await Swal.fire({
+            title: "Konfirmasi Pendaftaran",
+            text: "Apakah Anda yakin ingin mengunggah berkas dan mendaftar?",
+            icon: "question",
+            showCancelButton: true,
+            confirmButtonText: "Ya, Unggah & Daftar!",
+            cancelButtonText: "Batal"
+        });
+
+        if (!confirm.isConfirmed) return;
+
+        // ── Kunci diaktifkan SEBELUM proses panjang dimulai ──
+        isSubmitting = true;
+        btnDaftar.disabled = true;
+        btnDaftar.innerHTML = '<span class="spinner-border spinner-border-sm me-1" role="status"></span> Memproses...';
+
+        // ── Pre-flight: pastikan NIM belum terdaftar sebelum upload 6 berkas ──
+        Swal.fire({
+            title: 'Memeriksa status pendaftaran...',
+            html: '<p class="text-muted small mb-0">Memastikan NIM Anda belum terdaftar.</p>',
+            allowOutsideClick: false,
+            didOpen: () => Swal.showLoading()
+        });
+
+        const preflight = await preflightCheckNIM(pendaftaranData.nim);
+
+        if (!preflight.ok && preflight.reason === 'duplicate') {
+            isSubmitting = false;
+            btnDaftar.disabled = false;
+            btnDaftar.innerHTML = '<i class="bi bi-send-fill me-1"></i> Daftar';
+
+            await Swal.fire({
+                icon: 'error',
+                title: 'NIM Sudah Terdaftar',
+                html: `${preflight.message}<br><br>Berkas tidak diunggah. Satu NIM hanya dapat mendaftar satu kali.`,
+                confirmButtonText: 'Mengerti'
+            });
+            resetFormPenuh();
+            return;
+        }
+
+        Swal.close();
+
+        // ── Proses upload + submit ──
+        Swal.fire({
+            imageUrl: 'https://hukum.upnvj.ac.id/wp-content/uploads/2025/09/Rocket-Lunch.gif',
+            title: "Proses Unggah Berkas...",
+            html: `
+                <p id="uploadStatusText" class="mb-2">Memulai unggah berkas...</p>
+                <div class="progress mt-2">
+                    <div id="globalProgressBar" class="progress-bar progress-bar-striped bg-info" style="width:0%"></div>
+                </div>
+                <p class="text-muted mt-2 small">Mohon tidak merefresh atau menutup halaman ini.</p>
+            `,
+            allowOutsideClick: false,
+            allowEscapeKey: false,
+            didOpen: async () => {
+                Swal.showLoading();
+                uploadedFileCount = 0;
+
+                try {
+                    const folderName = `${pendaftaranData.nama} - ${pendaftaranData.nim}`;
+
+                    const khsLink      = await uploadFileForField("khs", folderName);
+                    const kstLink      = await uploadFileForField("kst", folderName);
+                    const turnitinLink = await uploadFileForField("turnitin", folderName);
+                    const toeflLink    = await uploadFileForField("toefl", folderName);
+                    const naskahLink   = await uploadFileForField("naskah", folderName);
+                    const pptLink      = await uploadFileForField("ppt", folderName);
+
+                    const txt = document.getElementById('uploadStatusText');
+                    if (txt) txt.innerText = 'Menyimpan data pendaftaran...';
+
+                    const fd = new FormData();
+                    for (const k in pendaftaranData) fd.set(k, pendaftaranData[k]);
+                    fd.set("khs", khsLink);
+                    fd.set("kst", kstLink);
+                    fd.set("turnitin", turnitinLink);
+                    fd.set("toefl", toeflLink);
+                    fd.set("naskah", naskahLink);
+                    fd.set("ppt", pptLink);
+                    fd.set("action", "submitForm");
+
+                    const response = await fetch(SCRIPT_URL, { method: "POST", body: fd });
+                    const raw = await response.text();
+
+                    // Server versi baru selalu mengirim JSON.
+                    // Fallback ke pembacaan teks bila masih memakai versi lama.
+                    let result;
+                    try {
+                        result = JSON.parse(raw);
+                    } catch (parseErr) {
+                        result = { success: raw.includes('Success'), error: raw };
+                    }
+
+                    // ── Server menolak karena duplikat ──
+                    if (result.duplicate) {
+                        submitDone = true;   // jangan biarkan user menekan Daftar lagi
+                        await Swal.fire({
+                            icon: 'error',
+                            title: 'NIM Sudah Terdaftar',
+                            html: `${result.error}<br><br>Data tidak disimpan ulang.`,
+                            confirmButtonText: 'Mengerti'
+                        });
+                        resetFormPenuh();
+                        return;
+                    }
+
+                    if (!result.success) {
+                        throw new Error(result.error || 'Gagal menyimpan data pendaftaran');
+                    }
+
+                    // ── Sukses ──
+                    submitDone = true;
+
+                    await Swal.fire({
+                        title: "Pendaftaran Berhasil!",
+                        html: `Data Anda telah berhasil didaftarkan.<br><br>
+                            <a href="https://hukum.upnvj.ac.id/data-pendaftaran-ujian-seminar-proposal/"
+                               target="_blank" rel="noopener noreferrer"
+                               class="btn btn-primary shadow-sm">Lihat Data Pendaftaran</a>`,
+                        icon: "success"
+                    });
+
+                    resetFormPenuh();
+
+                } catch (error) {
+                    await Swal.fire({
+                        title: "Terjadi Kesalahan!",
+                        html: `Gagal dalam proses pendaftaran.<br><br>
+                               Detail: <strong>${error.message}</strong><br><br>
+                               <div class="alert alert-warning text-start small mb-0">
+                                   <i class="bi bi-exclamation-triangle-fill me-1"></i>
+                                   Sebelum mencoba lagi, cek dulu halaman
+                                   <a href="https://hukum.upnvj.ac.id/data-pendaftaran-ujian-seminar-proposal/"
+                                      target="_blank" rel="noopener noreferrer">Data Pendaftaran</a>.
+                                   Jika nama Anda sudah muncul di sana, pendaftaran sebenarnya berhasil
+                                   dan tidak perlu diulang.
+                               </div>`,
+                        icon: "error",
+                        confirmButtonText: 'Tutup'
+                    });
+
+                } finally {
+                    // Buka kunci hanya jika belum sukses
+                    isSubmitting = false;
+                    if (!submitDone) {
+    btnDaftar.disabled = false;
+    btnDaftar.innerHTML = '<i class="bi bi-send-fill me-1"></i> Daftar';
+} else {
+    btnDaftar.disabled = false;
+    btnDaftar.innerHTML = '<i class="bi bi-send-fill me-1"></i> Daftar';
+}
+                }
+            }
+        });
+    });
+
+
+    populateTahunAkademik();
+
+    window.handleJudulChoice = handleJudulChoice;
+    window.resetJudulChoice  = resetJudulChoice;
+
+})();
+    </script>
+</body>
+</html>
